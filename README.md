@@ -1,16 +1,22 @@
-## Hi there 👋
+# Hi, I'm Ahmed 👋
 
-<!--
-**ahmedwalaaa/ahmedwalaaa** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Mechatronics Engineering student at **AASTMT Cairo** (Class of 2029).
+I build things that work in the real world: embedded systems, robots, and AI automation for real businesses.
 
-Here are some ideas to get you started:
+## 🔧 What I build
+- **AI voice receptionists for clinics**: answer calls and book appointments in Egyptian Arabic, 24/7
+- **Websites & automations** for small businesses
+- **Embedded, IoT & robotics** projects
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## 💼 Experience
+- **Intern, Jaguar Land Rover**
+
+## ⭐ Featured work
+- 🚧 *AI Clinic Receptionist (case study + demo video), coming soon*
+
+## 🎯 Interests
+Robotics · Automation · AI · IoT · Automotive · Embedded systems
+
+## 📫 Work with me
+Open to freelance projects and internships (Egypt & UAE).
+📧 [ahmedwalaa.co@gmail.com](mailto:ahmedwalaa.co@gmail.com)
