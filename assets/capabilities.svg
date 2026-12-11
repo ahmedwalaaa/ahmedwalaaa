@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" role="img" aria-label="What I build: AI voice agents, web and e-commerce, embedded and robotics">
+  <style>
+    .reveal { opacity: 0; animation: reveal .6s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+    .glowbar { animation: glowbar 2.4s ease-in-out infinite; }
+    @keyframes glowbar { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+    .blink { animation: blink 1.6s steps(2, start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+    
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+  .reveal, .typed, .draw { opacity: 1 !important; stroke-dashoffset: 0 !important; clip-path: none !important; }
+}
+  </style>
+  
+  <g class="reveal" style="animation-delay:0.15s">
+    <rect x="2" y="2" width="282" height="196" rx="14" fill="#111118" stroke="#1E293B" stroke-width="1.5"/>
+    <rect class="glowbar" x="22" y="2" width="242" height="2" fill="#3B82F6" style="animation-delay:0.0s"/>
+    <rect x="24" y="26" width="48" height="48" rx="12" fill="#3B82F6" fill-opacity=".12" stroke="#3B82F6" stroke-opacity=".4"/>
+    <g transform="translate(36 38)" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></g>
+    <text x="24" y="112" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#F8FAFC">AI Voice Agents</text>
+    <text x="24" y="142" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#94A3B8">Phone receptionists that</text>
+    <text x="24" y="164" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#94A3B8">answer &amp; book 24/7</text>
+    <circle class="blink" cx="260" cy="28" r="3.5" fill="#3B82F6" style="animation-delay:0.0s"/>
+  </g>
+  <g class="reveal" style="animation-delay:0.27s">
+    <rect x="308" y="2" width="282" height="196" rx="14" fill="#111118" stroke="#1E293B" stroke-width="1.5"/>
+    <rect class="glowbar" x="328" y="2" width="242" height="2" fill="#22D3EE" style="animation-delay:0.8s"/>
+    <rect x="330" y="26" width="48" height="48" rx="12" fill="#22D3EE" fill-opacity=".12" stroke="#22D3EE" stroke-opacity=".4"/>
+    <g transform="translate(342 38)" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/></g>
+    <text x="330" y="112" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#F8FAFC">Web &amp; E-commerce</text>
+    <text x="330" y="142" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#94A3B8">Fast bilingual stores</text>
+    <text x="330" y="164" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#94A3B8">and business sites</text>
+    <circle class="blink" cx="566" cy="28" r="3.5" fill="#22D3EE" style="animation-delay:0.4s"/>
+  </g>
+  <g class="reveal" style="animation-delay:0.39s">
+    <rect x="614" y="2" width="282" height="196" rx="14" fill="#111118" stroke="#1E293B" stroke-width="1.5"/>
+    <rect class="glowbar" x="634" y="2" width="242" height="2" fill="#34D399" style="animation-delay:1.6s"/>
+    <rect x="636" y="26" width="48" height="48" rx="12" fill="#34D399" fill-opacity=".12" stroke="#34D399" stroke-opacity=".4"/>
+    <g transform="translate(648 38)" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></g>
+    <text x="636" y="112" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#F8FAFC">Embedded &amp; Robotics</text>
+    <text x="636" y="142" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#94A3B8">Mechatronics, IoT and</text>
+    <text x="636" y="164" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#94A3B8">real-world hardware</text>
+    <circle class="blink" cx="872" cy="28" r="3.5" fill="#34D399" style="animation-delay:0.8s"/>
+  </g>
+</svg>

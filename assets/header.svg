@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="t d">
+  <title id="t">Ahmed Walaa</title>
+  <desc id="d">Mechatronics Engineering student at AASTMT Cairo. Builds AI voice receptionists, websites and automations.</desc>
+  <style>
+    .reveal { opacity: 0; animation: reveal .7s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .scan { animation: scan 6s ease-in-out infinite; }
+    @keyframes scan { 0% { transform: translateY(-40px); opacity: 0; } 10% { opacity: .9; } 90% { opacity: .9; } 100% { transform: translateY(380px); opacity: 0; } }
+    .blink { animation: blink 1.4s steps(2, start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+    .caret { animation: blink 1s steps(2, start) infinite; }
+    .bar { fill: #3B82F6; animation: wave 1.4s ease-in-out infinite; }
+    .bar:nth-child(3n) { fill: #22D3EE; }
+    @keyframes wave { 0%,100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+    .draw { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: draw 2.2s .4s ease-out forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; transform-origin: 1110px 52px; }
+    @keyframes pulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(3); opacity: 0; } }
+    
+.r0 { animation: r0 12.8s linear infinite; opacity: 0; }
+@keyframes r0 {
+  0%, 0.00% { opacity: 0; transform: translateY(8px); }
+  2.00% { opacity: 1; transform: translateY(0); }
+  23.00% { opacity: 1; transform: translateY(0); }
+  25.00%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+.r1 { animation: r1 12.8s linear infinite; opacity: 0; }
+@keyframes r1 {
+  0%, 25.00% { opacity: 0; transform: translateY(8px); }
+  27.00% { opacity: 1; transform: translateY(0); }
+  48.00% { opacity: 1; transform: translateY(0); }
+  50.00%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+.r2 { animation: r2 12.8s linear infinite; opacity: 0; }
+@keyframes r2 {
+  0%, 50.00% { opacity: 0; transform: translateY(8px); }
+  52.00% { opacity: 1; transform: translateY(0); }
+  73.00% { opacity: 1; transform: translateY(0); }
+  75.00%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+.r3 { animation: r3 12.8s linear infinite; opacity: 0; }
+@keyframes r3 {
+  0%, 75.00% { opacity: 0; transform: translateY(8px); }
+  77.00% { opacity: 1; transform: translateY(0); }
+  98.00% { opacity: 1; transform: translateY(0); }
+  100.00%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+    
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+  .reveal, .typed, .draw { opacity: 1 !important; stroke-dashoffset: 0 !important; clip-path: none !important; }
+}
+    @media (prefers-reduced-motion: reduce) { .r0 { opacity: 1 !important; } .r1,.r2,.r3 { display: none; } .bar { transform: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E1424"/><stop offset="55%" stop-color="#0B0B10"/><stop offset="100%" stop-color="#07131A"/>
+    </linearGradient>
+    <linearGradient id="name" x1="0" x2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/><stop offset="100%" stop-color="#BFD3FF"/>
+    </linearGradient>
+    <linearGradient id="scanline" x1="0" x2="1">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/><stop offset="50%" stop-color="#22D3EE" stop-opacity=".55"/><stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="frame"><rect x="1" y="1" width="1198" height="378" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="380" fill="url(#bg)"/>
+    
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0 H0 V32" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.55"/>
+    </pattern>
+    <radialGradient id="grid-fade" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="1"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="grid-mask"><rect width="1200" height="380" fill="url(#grid-fade)"/></mask>
+  </defs>
+  <rect width="1200" height="380" fill="url(#grid)" mask="url(#grid-mask)"/>
+    <circle cx="980" cy="60" r="220" fill="#3B82F6" opacity=".08"/>
+    <circle cx="140" cy="360" r="200" fill="#22D3EE" opacity=".05"/>
+    <rect class="scan" x="0" y="0" width="1200" height="2" fill="url(#scanline)"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="378" rx="18" fill="none" stroke="#1E293B" stroke-width="2"/>
+  
+  <g class="corner" stroke="#3B82F6" stroke-width="2" fill="none" stroke-linecap="square">
+    <path d="M24 42 V24 H42"/><path d="M1158 24 H1176 V42"/>
+    <path d="M24 338 V356 H42"/><path d="M1158 356 H1176 V338"/>
+  </g>
+
+  <!-- top HUD row -->
+  <g font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#94A3B8" letter-spacing="2">
+    <text x="96" y="70" class="reveal" style="animation-delay:.05s">SYS://AHMEDWALAAA</text>
+    <text x="1060" y="57" text-anchor="end" class="reveal" style="animation-delay:.05s">AVAILABLE · EGYPT &amp; UAE</text>
+  </g>
+  <circle class="pulse" cx="1110" cy="52" r="5" fill="#34D399"/>
+  <circle cx="1110" cy="52" r="5" fill="#34D399"/>
+
+  <!-- name -->
+  <g class="reveal" style="animation-delay:.15s">
+    <text x="92" y="168" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="-2" fill="url(#name)" filter="url(#glow)">Ahmed Walaa</text>
+  </g>
+  <path class="draw" d="M96 196 H560" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <circle class="blink" cx="572" cy="196" r="4" fill="#22D3EE"/>
+
+  <!-- rotating roles -->
+  <g><text class="r0" x="96" y="252" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="22" fill="#22D3EE">&gt; Mechatronics Engineering student @ AASTMT Cairo<tspan class="caret">_</tspan></text><text class="r1" x="96" y="252" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="22" fill="#22D3EE">&gt; Building AI voice receptionists for clinics<tspan class="caret">_</tspan></text><text class="r2" x="96" y="252" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="22" fill="#22D3EE">&gt; Websites, stores &amp; automations at SHWY Studio<tspan class="caret">_</tspan></text><text class="r3" x="96" y="252" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="22" fill="#22D3EE">&gt; Robotics · Embedded · IoT<tspan class="caret">_</tspan></text></g>
+
+  <!-- tags -->
+  <g font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" class="reveal" style="animation-delay:.5s">
+    <g transform="translate(96,290)"><rect width="90.8" height="30" rx="6" fill="#111118" stroke="#1E293B"/><text x="11" y="20" fill="#F8FAFC" letter-spacing="1">VOICE AI</text></g><g transform="translate(198.8,290)"><rect width="108.0" height="30" rx="6" fill="#111118" stroke="#1E293B"/><text x="11" y="20" fill="#F8FAFC" letter-spacing="1">AUTOMATION</text></g><g transform="translate(318.8,290)"><rect width="47.8" height="30" rx="6" fill="#111118" stroke="#1E293B"/><text x="11" y="20" fill="#F8FAFC" letter-spacing="1">WEB</text></g><g transform="translate(378.6,290)"><rect width="90.8" height="30" rx="6" fill="#111118" stroke="#1E293B"/><text x="11" y="20" fill="#F8FAFC" letter-spacing="1">ROBOTICS</text></g>
+  </g>
+
+  <!-- voice wave module -->
+  <g class="reveal" style="animation-delay:.35s">
+    <rect x="770" y="110" width="350" height="160" rx="12" fill="#111118" fill-opacity=".75" stroke="#1E293B"/>
+    <text x="790" y="138" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#94A3B8" letter-spacing="2">VOICE.STREAM</text>
+    <circle class="blink" cx="1098" cy="134" r="4" fill="#EF4444"/>
+    <text x="1088" y="138" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#94A3B8">LIVE</text>
+    <g><rect class="bar" x="790" y="183.0" width="4" height="14.0" rx="2" style="animation-delay:-0.00s; transform-origin:792px 190px"/><rect class="bar" x="798" y="165.6" width="4" height="48.8" rx="2" style="animation-delay:-0.07s; transform-origin:800px 190px"/><rect class="bar" x="806" y="152.3" width="4" height="75.4" rx="2" style="animation-delay:-0.14s; transform-origin:808px 190px"/><rect class="bar" x="814" y="148.1" width="4" height="83.7" rx="2" style="animation-delay:-0.21s; transform-origin:816px 190px"/><rect class="bar" x="822" y="154.8" width="4" height="70.4" rx="2" style="animation-delay:-0.28s; transform-origin:824px 190px"/><rect class="bar" x="830" y="170.0" width="4" height="40.1" rx="2" style="animation-delay:-0.35s; transform-origin:832px 190px"/><rect class="bar" x="838" y="177.8" width="4" height="24.4" rx="2" style="animation-delay:-0.42s; transform-origin:840px 190px"/><rect class="bar" x="846" y="162.8" width="4" height="54.5" rx="2" style="animation-delay:-0.49s; transform-origin:848px 190px"/><rect class="bar" x="854" y="155.6" width="4" height="68.8" rx="2" style="animation-delay:-0.56s; transform-origin:856px 190px"/><rect class="bar" x="862" y="157.7" width="4" height="64.7" rx="2" style="animation-delay:-0.63s; transform-origin:864px 190px"/><rect class="bar" x="870" y="166.8" width="4" height="46.4" rx="2" style="animation-delay:-0.70s; transform-origin:872px 190px"/><rect class="bar" x="878" y="178.5" width="4" height="23.1" rx="2" style="animation-delay:-0.77s; transform-origin:880px 190px"/><rect class="bar" x="886" y="178.0" width="4" height="24.1" rx="2" style="animation-delay:-0.84s; transform-origin:888px 190px"/><rect class="bar" x="894" y="171.2" width="4" height="37.5" rx="2" style="animation-delay:-0.91s; transform-origin:896px 190px"/><rect class="bar" x="902" y="164.3" width="4" height="51.5" rx="2" style="animation-delay:-0.98s; transform-origin:904px 190px"/><rect class="bar" x="910" y="162.4" width="4" height="55.2" rx="2" style="animation-delay:-1.05s; transform-origin:912px 190px"/><rect class="bar" x="918" y="168.1" width="4" height="43.8" rx="2" style="animation-delay:-1.12s; transform-origin:920px 190px"/><rect class="bar" x="926" y="180.9" width="4" height="18.2" rx="2" style="animation-delay:-1.19s; transform-origin:928px 190px"/><rect class="bar" x="934" y="169.0" width="4" height="42.1" rx="2" style="animation-delay:-1.26s; transform-origin:936px 190px"/><rect class="bar" x="942" y="155.1" width="4" height="69.7" rx="2" style="animation-delay:-1.33s; transform-origin:944px 190px"/><rect class="bar" x="950" y="149.0" width="4" height="82.0" rx="2" style="animation-delay:-0.00s; transform-origin:952px 190px"/><rect class="bar" x="958" y="153.4" width="4" height="73.2" rx="2" style="animation-delay:-0.07s; transform-origin:960px 190px"/><rect class="bar" x="966" y="167.3" width="4" height="45.5" rx="2" style="animation-delay:-0.14s; transform-origin:968px 190px"/><rect class="bar" x="974" y="180.1" width="4" height="19.8" rx="2" style="animation-delay:-0.21s; transform-origin:976px 190px"/><rect class="bar" x="982" y="163.1" width="4" height="53.8" rx="2" style="animation-delay:-0.28s; transform-origin:984px 190px"/><rect class="bar" x="990" y="153.3" width="4" height="73.3" rx="2" style="animation-delay:-0.35s; transform-origin:992px 190px"/><rect class="bar" x="998" y="153.4" width="4" height="73.1" rx="2" style="animation-delay:-0.42s; transform-origin:1000px 190px"/><rect class="bar" x="1006" y="162.3" width="4" height="55.5" rx="2" style="animation-delay:-0.49s; transform-origin:1008px 190px"/><rect class="bar" x="1014" y="175.6" width="4" height="28.8" rx="2" style="animation-delay:-0.56s; transform-origin:1016px 190px"/><rect class="bar" x="1022" y="177.9" width="4" height="24.2" rx="2" style="animation-delay:-0.63s; transform-origin:1024px 190px"/><rect class="bar" x="1030" y="170.3" width="4" height="39.4" rx="2" style="animation-delay:-0.70s; transform-origin:1032px 190px"/><rect class="bar" x="1038" y="169.1" width="4" height="41.8" rx="2" style="animation-delay:-0.77s; transform-origin:1040px 190px"/><rect class="bar" x="1046" y="166.6" width="4" height="46.8" rx="2" style="animation-delay:-0.84s; transform-origin:1048px 190px"/><rect class="bar" x="1054" y="169.6" width="4" height="40.7" rx="2" style="animation-delay:-0.91s; transform-origin:1056px 190px"/><rect class="bar" x="1062" y="179.4" width="4" height="21.2" rx="2" style="animation-delay:-0.98s; transform-origin:1064px 190px"/><rect class="bar" x="1070" y="172.5" width="4" height="35.0" rx="2" style="animation-delay:-1.05s; transform-origin:1072px 190px"/><rect class="bar" x="1078" y="158.9" width="4" height="62.2" rx="2" style="animation-delay:-1.12s; transform-origin:1080px 190px"/><rect class="bar" x="1086" y="151.3" width="4" height="77.3" rx="2" style="animation-delay:-1.19s; transform-origin:1088px 190px"/><rect class="bar" x="1094" y="153.4" width="4" height="73.2" rx="2" style="animation-delay:-1.26s; transform-origin:1096px 190px"/><rect class="bar" x="1102" y="165.2" width="4" height="49.5" rx="2" style="animation-delay:-1.33s; transform-origin:1104px 190px"/></g>
+    <text x="790" y="256" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#94A3B8">latency ~1.0s · 24/7</text>
+  </g>
+</svg>

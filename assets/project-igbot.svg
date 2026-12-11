@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" viewBox="0 0 900 210" role="img" aria-label="Instagram Comment-to-DM Bot: Comment a keyword, get a DM instantly, replies answered automatically. Run from a Google Sheet, free on Vercel.">
+  <style>
+    .reveal { opacity: 0; animation: reveal .7s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .border { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: draw 2s .2s ease-out forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .sweep { animation: sweep 5s ease-in-out infinite; }
+    @keyframes sweep { 0% { transform: translateX(-300px); } 60%,100% { transform: translateX(1200px); } }
+    .blink { animation: blink 1.4s steps(2, start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+    
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+  .reveal, .typed, .draw { opacity: 1 !important; stroke-dashoffset: 0 !important; clip-path: none !important; }
+}
+  </style>
+  <defs>
+    <linearGradient id="sw" x1="0" x2="1"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/><stop offset="50%" stop-color="#22D3EE" stop-opacity=".10"/><stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/></linearGradient>
+    <linearGradient id="edge" x1="0" x2="1"><stop offset="0%" stop-color="#22D3EE"/><stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/></linearGradient>
+    <clipPath id="c"><rect x="2" y="2" width="896" height="206" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="900" height="210" fill="#111118"/>
+    <circle cx="780" cy="40" r="160" fill="#22D3EE" opacity=".07"/>
+    <rect class="sweep" x="0" y="0" width="260" height="210" fill="url(#sw)"/>
+    <rect x="0" y="0" width="900" height="3" fill="url(#edge)"/>
+  </g>
+  <rect x="2" y="2" width="896" height="206" rx="16" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <rect class="border" x="2" y="2" width="896" height="206" rx="16" fill="none" stroke="#22D3EE" stroke-opacity=".55" stroke-width="1.5"/>
+  <g class="reveal" style="animation-delay:.1s">
+    <g transform="translate(32 26)" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.75)"><path d="M13 2L3 14h9l-1 8l10-12h-9l1-8z"/></g></g>
+    <text x="60" y="41" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#22D3EE" letter-spacing="2.5">AUTOMATION · INSTAGRAM</text>
+    <text x="32" y="78" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" fill="#F8FAFC">Instagram Comment-to-DM Bot</text>
+    <text x="32" y="106" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#94A3B8">Comment a keyword, get a DM instantly, replies answered</text><text x="32" y="130" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#94A3B8">automatically. Run from a Google Sheet, free on Vercel.</text>
+  </g>
+  <g class="reveal" style="animation-delay:.3s"><g transform="translate(32 160)"><rect width="77" height="28" rx="6" fill="#0B0B10" stroke="#1E293B"/><text x="11" y="19" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#F8FAFC">Node.js</text></g><g transform="translate(119 160)"><rect width="93" height="28" rx="6" fill="#0B0B10" stroke="#1E293B"/><text x="11" y="19" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#F8FAFC">Graph API</text></g><g transform="translate(222 160)"><rect width="69" height="28" rx="6" fill="#0B0B10" stroke="#1E293B"/><text x="11" y="19" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#F8FAFC">Vercel</text></g><g transform="translate(302 160)"><rect width="38" height="28" rx="6" fill="#0B0B10" stroke="#1E293B"/><text x="11" y="19" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#F8FAFC">CI</text></g></g>
+  <g class="reveal" style="animation-delay:.45s"><text x="860" y="58" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#F8FAFC">$0</text><text x="860" y="76" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#94A3B8" letter-spacing="1.5">TO RUN</text><text x="860" y="104" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#F8FAFC">9</text><text x="860" y="122" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#94A3B8" letter-spacing="1.5">UNIT TESTS</text></g>
+  <g class="reveal" style="animation-delay:.6s">
+    <text x="860" y="186" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#22D3EE">VIEW PROJECT  →</text>
+  </g>
+  <circle class="blink" cx="872" cy="22" r="3.5" fill="#22D3EE"/>
+</svg>
