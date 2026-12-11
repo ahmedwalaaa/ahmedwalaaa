@@ -321,9 +321,8 @@ def footer():
 header()
 section("build", "What I build", 1)
 section("work", "Featured work", 2)
-section("experience", "Experience", 3)
-section("stack", "Tech I use", 4)
-section("contact", "Work with me", 5)
+section("stack", "Tech I use", 3)
+section("contact", "Work with me", 4)
 capabilities()
 project("receptionist", "VOICE AI · HEALTHCARE", "AI Clinic Receptionist",
         ["Answers a clinic's phone 24/7, books real appointments,", "detects emergencies and prepares a pre-visit PDF for the doctor."],

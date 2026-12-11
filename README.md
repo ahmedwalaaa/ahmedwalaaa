@@ -33,16 +33,7 @@
 
 <br><br>
 
-<img src="assets/section-experience.svg" width="100%" alt="03 Experience">
-
-| Where | Role |
-|---|---|
-| **Jaguar Land Rover** | Intern |
-| **AASTMT Cairo** | Mechatronics Engineering, Class of 2029 |
-
-<br>
-
-<img src="assets/section-stack.svg" width="100%" alt="04 Tech I use">
+<img src="assets/section-stack.svg" width="100%" alt="03 Tech I use">
 
 <p>
   <img src="https://img.shields.io/badge/JavaScript-0B0B10?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript">
@@ -56,19 +47,13 @@
   <img src="https://img.shields.io/badge/LLMs_%26_Voice_AI-0B0B10?style=for-the-badge&logoColor=22D3EE" alt="LLMs and Voice AI">
   <img src="https://img.shields.io/badge/Meta_APIs-0B0B10?style=for-the-badge&logo=meta&logoColor=0467DF" alt="Meta APIs">
   <img src="https://img.shields.io/badge/Google_Sheets-0B0B10?style=for-the-badge&logo=googlesheets&logoColor=34A853" alt="Google Sheets">
-  <img src="https://img.shields.io/badge/Shopify-0B0B10?style=for-the-badge&logo=shopify&logoColor=7AB55C" alt="Shopify">
 </p>
-
-**Interests:** Robotics · Automation · AI · IoT · Automotive · Embedded systems
 
 <br>
 
-<img src="assets/section-contact.svg" width="100%" alt="05 Work with me">
+<img src="assets/section-contact.svg" width="100%" alt="04 Work with me">
 
 <p align="center">
   <a href="mailto:ahmedwalaa.co@gmail.com"><img src="assets/footer.svg" width="100%" alt="Let's build something real. Open to freelance and internships in Egypt, the UAE and remote. Email ahmedwalaa.co@gmail.com"></a>
 </p>
 
-<p align="center">
-  <b><a href="mailto:ahmedwalaa.co@gmail.com">ahmedwalaa.co@gmail.com</a></b>
-</p>
