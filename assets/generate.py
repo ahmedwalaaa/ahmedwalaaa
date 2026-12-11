@@ -50,7 +50,7 @@ def header():
     roles = [
         "Mechatronics Engineering student @ AASTMT Cairo",
         "Building AI voice receptionists for clinics",
-        "Websites, stores &amp; automations at SHWY Studio",
+        "Building websites, online stores &amp; automations",
         "Robotics · Embedded · IoT",
     ]
     n = len(roles); cycle = 3.2 * n
@@ -331,8 +331,8 @@ project("receptionist", "VOICE AI · HEALTHCARE", "AI Clinic Receptionist",
 project("igbot", "AUTOMATION · INSTAGRAM", "Instagram Comment-to-DM Bot",
         ["Comment a keyword, get a DM instantly, replies answered", "automatically. Run from a Google Sheet, free on Vercel."],
         ["Node.js", "Graph API", "Vercel", "CI"], [("$0", "TO RUN"), ("9", "UNIT TESTS")], CYAN, "zap")
-project("shwy", "E-COMMERCE · LIVE DEMO", "shwy Streetwear Store",
+project("shwy", "E-COMMERCE · DEMO PROJECT", "shwy Streetwear Store",
         ["A full streetwear store built from scratch: collections,", "product drops, wishlist, cart and dark mode."],
-        ["Next.js", "React", "Vercel"], [("3", "BREAKPOINTS"), ("LIVE", "ON VERCEL")], "#F59E0B", "store")
+        ["Next.js", "React", "Vercel"], [("DEMO", "FICTIONAL BRAND"), ("LIVE", "ON VERCEL")], "#F59E0B", "store")
 footer()
 print("ok", sorted(os.listdir(OUT)))

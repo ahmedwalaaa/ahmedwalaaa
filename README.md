@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header.svg" width="100%" alt="Ahmed Walaa: Mechatronics Engineering student at AASTMT Cairo. Building AI voice receptionists for clinics, websites and automations at SHWY Studio, and robotics, embedded and IoT projects.">
+  <img src="assets/header.svg" width="100%" alt="Ahmed Walaa: Mechatronics Engineering student at AASTMT Cairo. Building AI voice receptionists for clinics, websites, online stores and automations, and robotics, embedded and IoT projects.">
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 </a>
 
 <a href="https://github.com/ahmedwalaaa/shwy-store-showcase">
-  <img src="assets/project-shwy.svg" width="100%" alt="shwy Streetwear Store: a full streetwear store built from scratch with collections, product drops, wishlist, cart and dark mode. Next.js, React, Vercel. Live on Vercel.">
+  <img src="assets/project-shwy.svg" width="100%" alt="shwy Streetwear Store (demo project): a full store for a fictional streetwear brand built from scratch with collections, product drops, wishlist, cart and dark mode. Next.js, React, Vercel. Live demo on Vercel.">
 </a>
 
 <br><br>
@@ -38,7 +38,6 @@
 | Where | Role |
 |---|---|
 | **Jaguar Land Rover** | Intern |
-| **SHWY Studio** | Founder: websites, online stores and automations for brands in Egypt and the Gulf, in Arabic and English |
 | **AASTMT Cairo** | Mechatronics Engineering, Class of 2029 |
 
 <br>
