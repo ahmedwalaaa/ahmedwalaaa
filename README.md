@@ -23,9 +23,9 @@
 
 | Project | What it is | Stack |
 |---|---|---|
+| [**AI Clinic Receptionist**](https://github.com/ahmedwalaaa/ai-clinic-receptionist) | A voice AI that answers a clinic's phone 24/7, books real appointments, detects emergencies and prepares a pre-visit PDF for the doctor. 35 features, 32 tests. Demo video coming soon. | Twilio, Deepgram, Groq LLM, Render |
 | [**Instagram Comment-to-DM Bot**](https://github.com/ahmedwalaaa/ig-comment-to-dm) | Someone comments a keyword, they get your DM instantly, and their replies are answered automatically. Managed from a Google Sheet, runs free on Vercel, with tests and CI. | Node.js, Instagram Graph API, Vercel |
 | [**shwy store**](https://github.com/ahmedwalaaa/shwy-store-showcase) | A full streetwear e-commerce store: collections, product drops, wishlist, cart, dark mode. [Live demo →](https://shwy-store.vercel.app/) | Next.js, React, Vercel |
-| 🚧 **AI Clinic Receptionist** | Case study and demo video, coming soon | Voice AI |
 
 ### 🧰 Tech I use
 
@@ -37,6 +37,8 @@
   <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel">
   <img src="https://img.shields.io/badge/Meta%20APIs-0467DF?style=flat-square&logo=meta&logoColor=white" alt="Meta APIs">
   <img src="https://img.shields.io/badge/Google%20Sheets-34A853?style=flat-square&logo=googlesheets&logoColor=white" alt="Google Sheets">
+  <img src="https://img.shields.io/badge/Twilio-F22F46?style=flat-square&logo=twilio&logoColor=white" alt="Twilio">
+  <img src="https://img.shields.io/badge/LLMs%20%26%20Voice%20AI-6E40C9?style=flat-square" alt="LLMs and Voice AI">
   <img src="https://img.shields.io/badge/Shopify-7AB55C?style=flat-square&logo=shopify&logoColor=white" alt="Shopify">
 </p>
 
