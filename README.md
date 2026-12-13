@@ -1,7 +1,9 @@
+<p>
 <picture>
   <source media="(max-width: 600px)" srcset="assets/hero-mobile.svg">
   <img src="assets/hero.svg" width="100%" alt="Ahmed Walaa. Mechatronics engineering student in Cairo. I build phone agents, online stores and automations. Illustration: a robot arm picks up a ringing red telephone and says hello in Egyptian Arabic.">
 </picture>
+</p>
 
 I study mechatronics at AASTMT and I'm open to freelance work and internships in Egypt, the UAE and remote. Write to me at **[ahmedwalaa.co@gmail.com](mailto:ahmedwalaa.co@gmail.com)**.
 
@@ -25,13 +27,13 @@ Someone comments a keyword on a post and gets the matching message in their inbo
 
 <a href="https://shwy-store.vercel.app/"><img src="assets/shwy-store.png" width="100%" alt="Homepage of the shwy demo store: a black hooded jacket in front of a red panel, under a large SHWY wordmark."></a>
 
-A demo store for a made-up clothing brand, with collections, timed drops, a wishlist, a cart and a dark mode. Built from scratch in Next.js and React.
+A demo store for a made-up clothing brand, with collections, product drops, a wishlist, a cart and a dark mode. Built from scratch in Next.js and React.
 
 **[Open the live store](https://shwy-store.vercel.app/)** or [see how it's made](https://github.com/ahmedwalaaa/shwy-store-showcase)
 
 ## What I work with
 
-| | |
+| Area | Tools |
 |:--|:--|
 | **Voice and AI** | Python, FastAPI, Twilio, Deepgram, Groq, Azure Speech |
 | **Web** | JavaScript, Next.js, React, Node.js |

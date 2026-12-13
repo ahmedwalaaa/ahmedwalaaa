@@ -181,7 +181,7 @@ def receptionist():
         slots += text(t, 574, y + 29, 24, "bold")
         slots += f'<rect x="640" y="{y}" width="190" height="40" rx="5" fill="{"#E3E8E5" if who else "none"}" {"" if who else f"""stroke="{INK}" stroke-width="2" stroke-dasharray="6 5" """}/>'
         if who: slots += text(who, 654, y + 28, 22, "text", "#4C5F58")
-        else: slots += f'<g class="d"><rect x="639" y="{y - 1}" width="192" height="42" rx="5" fill="{RED}"/>{text("Sam, check-up", 654, y + 28, 22, "bold", WHITE)}</g>'
+        else: slots += f'<g class="d"><rect x="638" y="{y - 2}" width="194" height="44" rx="6" fill="{RED}"/>{text("Sam, check-up", 654, y + 28, 22, "bold", WHITE)}</g>'
     save("receptionist.svg", 880, 350, "Example call: a caller asks for a dentist on Saturday, the receptionist offers six o'clock, the caller accepts, and the booking appears in the calendar.",
          steps({"a": .4, "b": 1.8, "c": 3.4, "d": 4.4}, 11), f'''<rect width="880" height="350" rx="18" fill="{YELLOW}"/>
 <g class="a">{bubble(40, 34, 300, 58, WHITE, "left")}{text("A dentist on Saturday?", 60, 72, 27)}</g>
@@ -198,7 +198,7 @@ def igbot():
     grid = "".join(f"M302 {66 + i * 54}H598" for i in range(1, 4))
     save("instagram-bot.svg", 880, 350, "Someone comments the word price, the bot finds that keyword in a Google Sheet, and sends the matching message as a DM.",
          steps({"a": .4, "b": 1.5, "c": 2.6}, 9), f'''<rect width="880" height="350" rx="18" fill="{RED}"/>
-<g class="a"><circle cx="66" cy="236" r="26" fill="{YELLOW}"/><circle cx="66" cy="229" r="9" fill="{INK}"/><path d="M49 251a17 14 0 0 1 34 0Z" fill="{INK}"/>{bubble(40, 124, 206, 66, WHITE, "left")}{text("price?", 64, 168, 34, "bold")}</g>
+<g class="a"><circle cx="66" cy="196" r="26" fill="{YELLOW}"/><circle cx="66" cy="189" r="9" fill="{INK}"/><path d="M49 211a17 14 0 0 1 34 0Z" fill="{INK}"/>{bubble(100, 124, 146, 66, WHITE, "left")}{text("price?", 122, 168, 34, "bold")}</g>
 <rect x="302" y="66" width="296" height="216" rx="6" fill="{WHITE}"/>{rows}<path d="{grid}M434 66V282" stroke="#B9C6C0" stroke-width="2"/>
 <g class="c">{bubble(646, 96, 198, 112, INK, "right")}{text("Here's our", 668, 144, 29, "text", WHITE)}{text("price list", 668, 180, 29, "bold", WHITE)}{text("Sent as a DM", 845, 262, 22, "text", WHITE, "end")}</g>
 <path d="M256 157H290M610 157H636" stroke="{WHITE}" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/>''')
