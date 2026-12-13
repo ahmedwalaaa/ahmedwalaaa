@@ -20,7 +20,7 @@
 <img src="assets/section-work.svg" width="100%" alt="02 Featured work">
 
 <a href="https://github.com/ahmedwalaaa/ai-clinic-receptionist">
-  <img src="assets/project-receptionist.svg" width="100%" alt="AI Clinic Receptionist: answers a clinic's phone 24/7, books real appointments, detects emergencies and prepares a pre-visit PDF for the doctor. Twilio, Deepgram, Groq LLM, Render. 35 features, 32 tests passing.">
+  <img src="assets/project-receptionist.svg" width="100%" alt="AI Clinic Receptionist: answers a clinic's phone 24/7, books real appointments, speaks Egyptian Arabic and prepares a pre-visit PDF for the doctor. Twilio, Deepgram, Groq LLM, Render. 38 features, 34 tests passing.">
 </a>
 
 <a href="https://github.com/ahmedwalaaa/ig-comment-to-dm">

@@ -325,8 +325,8 @@ section("stack", "Tech I use", 3)
 section("contact", "Work with me", 4)
 capabilities()
 project("receptionist", "VOICE AI · HEALTHCARE", "AI Clinic Receptionist",
-        ["Answers a clinic's phone 24/7, books real appointments,", "detects emergencies and prepares a pre-visit PDF for the doctor."],
-        ["Twilio", "Deepgram", "Groq LLM", "Render"], [("35", "FEATURES"), ("32", "TESTS PASSING")], ACCENT, "mic")
+        ["Answers a clinic's phone 24/7, books real appointments,", "speaks Egyptian Arabic and prepares a pre-visit PDF for the doctor."],
+        ["Twilio", "Deepgram", "Groq LLM", "Render"], [("38", "FEATURES"), ("34", "TESTS PASSING")], ACCENT, "mic")
 project("igbot", "AUTOMATION · INSTAGRAM", "Instagram Comment-to-DM Bot",
         ["Comment a keyword, get a DM instantly, replies answered", "automatically. Run from a Google Sheet, free on Vercel."],
         ["Node.js", "Graph API", "Vercel", "CI"], [("$0", "TO RUN"), ("9", "UNIT TESTS")], CYAN, "zap")
