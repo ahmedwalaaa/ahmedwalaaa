@@ -1,59 +1,40 @@
-<p align="center">
-  <img src="assets/header.svg" width="100%" alt="Ahmed Walaa: Mechatronics Engineering student at AASTMT Cairo. Building AI voice receptionists for clinics, websites, online stores and automations, and robotics, embedded and IoT projects.">
-</p>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/hero-mobile.svg">
+  <img src="assets/hero.svg" width="100%" alt="Ahmed Walaa. Mechatronics engineering student in Cairo. I build phone agents, online stores and automations. Illustration: a robot arm picks up a ringing red telephone and says hello in Egyptian Arabic.">
+</picture>
 
-<p align="center">
-  <a href="mailto:ahmedwalaa.co@gmail.com"><img src="https://img.shields.io/badge/Email-Work%20with%20me-3B82F6?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0B0B10" alt="Email Ahmed"></a>
-  <a href="https://shwy-store.vercel.app/"><img src="https://img.shields.io/badge/Live%20project-shwy--store-22D3EE?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0B0B10" alt="Live project: shwy store"></a>
-</p>
+I study mechatronics at AASTMT and I'm open to freelance work and internships in Egypt, the UAE and remote. Write to me at **[ahmedwalaa.co@gmail.com](mailto:ahmedwalaa.co@gmail.com)**.
 
-<br>
+## AI clinic receptionist
 
-<img src="assets/section-build.svg" width="100%" alt="01 What I build">
+<img src="assets/receptionist.svg" width="100%" alt="Example call. The caller asks for a dentist on Saturday, the receptionist offers six o'clock with Dr Sara, the caller accepts, and the booking appears in the calendar.">
 
-<p align="center">
-  <img src="assets/capabilities.svg" width="100%" alt="AI voice agents: phone receptionists that answer and book 24/7. Web and e-commerce: fast bilingual stores and business sites. Embedded and robotics: mechatronics, IoT and real-world hardware.">
-</p>
+A voice agent that answers a clinic's phone in English, Spanish or Egyptian Arabic. It checks the real calendar, books the visit, and passes the call to staff when a person is needed. Built in Python with Twilio, Deepgram and Groq, and covered by 34 automated tests. The next step is a trial on a real phone line.
 
-<br>
+The code is private. [Email me](mailto:ahmedwalaa.co@gmail.com) if you'd like to see it working.
 
-<img src="assets/section-work.svg" width="100%" alt="02 Featured work">
+## Instagram comment-to-DM bot
 
-<p>
-  <img src="assets/project-receptionist.svg" width="100%" alt="AI Clinic Receptionist: answers a clinic's phone 24/7, books real appointments, speaks Egyptian Arabic and prepares a pre-visit PDF for the doctor. Twilio, Deepgram, Groq LLM, Render. 38 features, 34 tests passing. Private project.">
-</p>
+<a href="https://github.com/ahmedwalaaa/ig-comment-to-dm"><img src="assets/instagram-bot.svg" width="100%" alt="Someone comments the word price. The bot finds that keyword in a Google Sheet and sends the matching message as a DM."></a>
 
-<a href="https://github.com/ahmedwalaaa/ig-comment-to-dm">
-  <img src="assets/project-igbot.svg" width="100%" alt="Instagram Comment-to-DM Bot: comment a keyword, get a DM instantly, replies answered automatically. Run from a Google Sheet, free on Vercel. Node.js, Graph API, Vercel, CI.">
-</a>
+Someone comments a keyword on a post and gets the matching message in their inbox. The shop owner edits the keywords and replies in a Google Sheet, and it runs on Vercel's free plan. Built in Node.js with the Instagram Graph API.
 
-<a href="https://github.com/ahmedwalaaa/shwy-store-showcase">
-  <img src="assets/project-shwy.svg" width="100%" alt="shwy Streetwear Store (demo project): a full store for a fictional streetwear brand built from scratch with collections, product drops, wishlist, cart and dark mode. Next.js, React, Vercel. Live demo on Vercel.">
-</a>
+**[Read the code and setup guide](https://github.com/ahmedwalaaa/ig-comment-to-dm)**
 
-<br><br>
+## shwy, a streetwear store
 
-<img src="assets/section-stack.svg" width="100%" alt="03 Tech I use">
+<a href="https://shwy-store.vercel.app/"><img src="assets/shwy-store.png" width="100%" alt="Homepage of the shwy demo store: a black hooded jacket in front of a red panel, under a large SHWY wordmark."></a>
 
-<p>
-  <img src="https://img.shields.io/badge/JavaScript-0B0B10?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript">
-  <img src="https://img.shields.io/badge/Node.js-0B0B10?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" alt="Node.js">
-  <img src="https://img.shields.io/badge/Next.js-0B0B10?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js">
-  <img src="https://img.shields.io/badge/React-0B0B10?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React">
-  <img src="https://img.shields.io/badge/Vercel-0B0B10?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel">
-  <img src="https://img.shields.io/badge/Render-0B0B10?style=for-the-badge&logo=render&logoColor=46E3B7" alt="Render">
-  <br>
-  <img src="https://img.shields.io/badge/Twilio-0B0B10?style=for-the-badge&logo=twilio&logoColor=F22F46" alt="Twilio">
-  <img src="https://img.shields.io/badge/LLMs_%26_Voice_AI-0B0B10?style=for-the-badge&logoColor=22D3EE" alt="LLMs and Voice AI">
-  <img src="https://img.shields.io/badge/Meta_APIs-0B0B10?style=for-the-badge&logo=meta&logoColor=0467DF" alt="Meta APIs">
-  <img src="https://img.shields.io/badge/Google_Sheets-0B0B10?style=for-the-badge&logo=googlesheets&logoColor=34A853" alt="Google Sheets">
-</p>
+A demo store for a made-up clothing brand, with collections, timed drops, a wishlist, a cart and a dark mode. Built from scratch in Next.js and React.
 
-<br>
+**[Open the live store](https://shwy-store.vercel.app/)** or [see how it's made](https://github.com/ahmedwalaaa/shwy-store-showcase)
 
-<img src="assets/section-contact.svg" width="100%" alt="04 Work with me">
+## What I work with
 
-<p align="center">
-  <a href="mailto:ahmedwalaa.co@gmail.com"><img src="assets/footer.svg" width="100%" alt="Let's build something real. Open to freelance and internships in Egypt, the UAE and remote. Email ahmedwalaa.co@gmail.com"></a>
-</p>
-
+| | |
+|:--|:--|
+| **Voice and AI** | Python, FastAPI, Twilio, Deepgram, Groq, Azure Speech |
+| **Web** | JavaScript, Next.js, React, Node.js |
+| **Automation** | Instagram Graph API, Google Sheets, Google Calendar |
+| **Hosting** | Vercel, Render, Docker, GitHub Actions |
+| **Studying** | Robotics, embedded systems, IoT |

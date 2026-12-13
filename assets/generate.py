@@ -1,337 +1,207 @@
-"""Generate animated SVG assets for the ahmedwalaaa GitHub profile README.
+"""Draws the SVGs for Ahmed Walaa's GitHub profile.
 
-Design system (UI/UX Pro Max): HUD / Sci-Fi FUI, dark.
-  bg #0B0B10, card #111118, border #1E293B, fg #F8FAFC, muted #94A3B8, accent #3B82F6, cyan #22D3EE
-Effects: glow, scanning line, blinking markers, line drawing, typing ticker. Reduced motion respected.
+Run on Windows (uses the installed Bahnschrift and Segoe UI fonts):
+    pip install fonttools uharfbuzz
+    python generate.py
+
+Text is converted to outlines so it looks the same on every device.
+The robot arm is solved with two-link inverse kinematics, then baked into CSS keyframes.
 """
-import sys, os
+import io, math, pathlib
+import uharfbuzz as hb
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
 
-OUT = sys.argv[1]
-os.makedirs(OUT, exist_ok=True)
-
-BG, CARD, BORDER, FG, MUTED, ACCENT, CYAN, GREEN = (
-    "#0B0B10", "#111118", "#1E293B", "#F8FAFC", "#94A3B8", "#3B82F6", "#22D3EE", "#34D399")
-SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
-MONO = "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
-
-REDUCED = """
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; }
-  .reveal, .typed, .draw { opacity: 1 !important; stroke-dashoffset: 0 !important; clip-path: none !important; }
-}"""
-
-def esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
-def corners(x, y, w, h, l=18, color=ACCENT, cls="corner"):
-    return f"""
-  <g class="{cls}" stroke="{color}" stroke-width="2" fill="none" stroke-linecap="square">
-    <path d="M{x} {y+l} V{y} H{x+l}"/><path d="M{x+w-l} {y} H{x+w} V{y+l}"/>
-    <path d="M{x} {y+h-l} V{y+h} H{x+l}"/><path d="M{x+w-l} {y+h} H{x+w} V{y+h-l}"/>
-  </g>"""
-
-def grid(w, h, step=32, id_="grid"):
-    return f"""
-  <defs>
-    <pattern id="{id_}" width="{step}" height="{step}" patternUnits="userSpaceOnUse">
-      <path d="M{step} 0 H0 V{step}" fill="none" stroke="{BORDER}" stroke-width="1" opacity="0.55"/>
-    </pattern>
-    <radialGradient id="{id_}-fade" cx="50%" cy="45%" r="65%">
-      <stop offset="0%" stop-color="#fff" stop-opacity="1"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="{id_}-mask"><rect width="{w}" height="{h}" fill="url(#{id_}-fade)"/></mask>
-  </defs>
-  <rect width="{w}" height="{h}" fill="url(#{id_})" mask="url(#{id_}-mask)"/>"""
+OUT = pathlib.Path(__file__).parent
+GREEN, FLOOR, YELLOW, AMBER, RED, DEEP, INK, WHITE, PALE = (
+    "#1F5C4D", "#174539", "#F4BC1C", "#D49A0B", "#D63A2B", "#A92A1E", "#10241E", "#FFFFFF", "#DCE9E4")
 
 
-# ---------------------------------------------------------------- header
-def header():
-    W, H = 1200, 380
-    roles = [
-        "Mechatronics Engineering student @ AASTMT Cairo",
-        "Building AI voice receptionists for clinics",
-        "Building websites, online stores &amp; automations",
-        "Robotics · Embedded · IoT",
-    ]
-    n = len(roles); cycle = 3.2 * n
-    role_css, role_svg = [], []
-    for i, r in enumerate(roles):
-        start = i / n * 100; end = (i + 1) / n * 100
-        role_css.append(f"""
-.r{i} {{ animation: r{i} {cycle}s linear infinite; opacity: 0; }}
-@keyframes r{i} {{
-  0%, {start:.2f}% {{ opacity: 0; transform: translateY(8px); }}
-  {start+2:.2f}% {{ opacity: 1; transform: translateY(0); }}
-  {end-2:.2f}% {{ opacity: 1; transform: translateY(0); }}
-  {end:.2f}%, 100% {{ opacity: 0; transform: translateY(-8px); }}
-}}""")
-        role_svg.append(f'<text class="r{i}" x="96" y="252" font-family="{MONO}" font-size="22" fill="{CYAN}">&gt; {r}<tspan class="caret">_</tspan></text>')
+# ---------- text as outlines ----------
+def _font(path, **axes):
+    f = TTFont(path)
+    if axes:
+        f = instancer.instantiateVariableFont(f, axes)
+    b = io.BytesIO(); f.save(b)
+    return hb.Font(hb.Face(b.getvalue()))
 
-    # voice waveform bars on the right
-    bars = []
-    import math
-    bx0, base, count = 790, 190, 40
-    for i in range(count):
-        h = 14 + 70 * abs(math.sin(i * 0.55)) * (0.4 + 0.6 * abs(math.sin(i * 0.17 + 1)))
-        delay = (i * 0.07) % 1.4
-        bars.append(f'<rect class="bar" x="{bx0 + i*8}" y="{base - h/2:.1f}" width="4" height="{h:.1f}" rx="2" '
-                    f'style="animation-delay:-{delay:.2f}s; transform-origin:{bx0 + i*8 + 2}px {base}px"/>')
-
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">
-  <title id="t">Ahmed Walaa</title>
-  <desc id="d">Mechatronics Engineering student at AASTMT Cairo. Builds AI voice receptionists, websites and automations.</desc>
-  <style>
-    .reveal {{ opacity: 0; animation: reveal .7s cubic-bezier(.2,.8,.2,1) forwards; }}
-    @keyframes reveal {{ from {{ opacity: 0; transform: translateY(14px); }} to {{ opacity: 1; transform: translateY(0); }} }}
-    .scan {{ animation: scan 6s ease-in-out infinite; }}
-    @keyframes scan {{ 0% {{ transform: translateY(-40px); opacity: 0; }} 10% {{ opacity: .9; }} 90% {{ opacity: .9; }} 100% {{ transform: translateY({H}px); opacity: 0; }} }}
-    .blink {{ animation: blink 1.4s steps(2, start) infinite; }}
-    @keyframes blink {{ to {{ visibility: hidden; }} }}
-    .caret {{ animation: blink 1s steps(2, start) infinite; }}
-    .bar {{ fill: {ACCENT}; animation: wave 1.4s ease-in-out infinite; }}
-    .bar:nth-child(3n) {{ fill: {CYAN}; }}
-    @keyframes wave {{ 0%,100% {{ transform: scaleY(.35); }} 50% {{ transform: scaleY(1); }} }}
-    .draw {{ stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: draw 2.2s .4s ease-out forwards; }}
-    @keyframes draw {{ to {{ stroke-dashoffset: 0; }} }}
-    .pulse {{ animation: pulse 2.4s ease-in-out infinite; transform-origin: 1110px 52px; }}
-    @keyframes pulse {{ 0% {{ transform: scale(1); opacity: .8; }} 100% {{ transform: scale(3); opacity: 0; }} }}
-    {''.join(role_css)}
-    {REDUCED}
-    @media (prefers-reduced-motion: reduce) {{ .r0 {{ opacity: 1 !important; }} .r1,.r2,.r3 {{ display: none; }} .bar {{ transform: none !important; }} }}
-  </style>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0E1424"/><stop offset="55%" stop-color="{BG}"/><stop offset="100%" stop-color="#07131A"/>
-    </linearGradient>
-    <linearGradient id="name" x1="0" x2="1">
-      <stop offset="0%" stop-color="{FG}"/><stop offset="100%" stop-color="#BFD3FF"/>
-    </linearGradient>
-    <linearGradient id="scanline" x1="0" x2="1">
-      <stop offset="0%" stop-color="{CYAN}" stop-opacity="0"/><stop offset="50%" stop-color="{CYAN}" stop-opacity=".55"/><stop offset="100%" stop-color="{CYAN}" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="glow" x="-20%" y="-50%" width="140%" height="200%">
-      <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <clipPath id="frame"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18"/></clipPath>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="{W}" height="{H}" fill="url(#bg)"/>
-    {grid(W, H)}
-    <circle cx="980" cy="60" r="220" fill="{ACCENT}" opacity=".08"/>
-    <circle cx="140" cy="360" r="200" fill="{CYAN}" opacity=".05"/>
-    <rect class="scan" x="0" y="0" width="{W}" height="2" fill="url(#scanline)"/>
-  </g>
-  <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="none" stroke="{BORDER}" stroke-width="2"/>
-  {corners(24, 24, W-48, H-48)}
-
-  <!-- top HUD row -->
-  <g font-family="{MONO}" font-size="13" fill="{MUTED}" letter-spacing="2">
-    <text x="96" y="70" class="reveal" style="animation-delay:.05s">SYS://AHMEDWALAAA</text>
-    <text x="1060" y="57" text-anchor="end" class="reveal" style="animation-delay:.05s">AVAILABLE · EGYPT &amp; UAE</text>
-  </g>
-  <circle class="pulse" cx="1110" cy="52" r="5" fill="{GREEN}"/>
-  <circle cx="1110" cy="52" r="5" fill="{GREEN}"/>
-
-  <!-- name -->
-  <g class="reveal" style="animation-delay:.15s">
-    <text x="92" y="168" font-family="{SANS}" font-size="84" font-weight="700" letter-spacing="-2" fill="url(#name)" filter="url(#glow)">Ahmed Walaa</text>
-  </g>
-  <path class="draw" d="M96 196 H560" stroke="{ACCENT}" stroke-width="3" stroke-linecap="round" fill="none"/>
-  <circle class="blink" cx="572" cy="196" r="4" fill="{CYAN}"/>
-
-  <!-- rotating roles -->
-  <g>{''.join(role_svg)}</g>
-
-  <!-- tags -->
-  <g font-family="{MONO}" font-size="13" class="reveal" style="animation-delay:.5s">
-    {''.join(f'<g transform="translate({96 + sum(len(t)*8.6+34 for t in ["VOICE AI","AUTOMATION","WEB","ROBOTICS"][:i])},290)"><rect width="{len(t)*8.6+22}" height="30" rx="6" fill="{CARD}" stroke="{BORDER}"/><text x="11" y="20" fill="{FG}" letter-spacing="1">{t}</text></g>' for i, t in enumerate(["VOICE AI","AUTOMATION","WEB","ROBOTICS"]))}
-  </g>
-
-  <!-- voice wave module -->
-  <g class="reveal" style="animation-delay:.35s">
-    <rect x="770" y="110" width="350" height="160" rx="12" fill="{CARD}" fill-opacity=".75" stroke="{BORDER}"/>
-    <text x="790" y="138" font-family="{MONO}" font-size="12" fill="{MUTED}" letter-spacing="2">VOICE.STREAM</text>
-    <circle class="blink" cx="1098" cy="134" r="4" fill="#EF4444"/>
-    <text x="1088" y="138" text-anchor="end" font-family="{MONO}" font-size="12" fill="{MUTED}">LIVE</text>
-    <g>{''.join(bars)}</g>
-    <text x="790" y="256" font-family="{MONO}" font-size="12" fill="{MUTED}">latency ~1.0s · 24/7</text>
-  </g>
-</svg>"""
-    open(os.path.join(OUT, "header.svg"), "w", encoding="utf-8").write(svg)
-
-
-# ---------------------------------------------------------------- section title
-def section(name, label, index):
-    W, H = 900, 56
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(label)}">
-  <style>
-    .reveal {{ opacity: 0; animation: reveal .6s ease-out forwards; }}
-    @keyframes reveal {{ from {{ opacity: 0; transform: translateX(-10px); }} to {{ opacity: 1; transform: none; }} }}
-    .draw {{ stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 1.6s .3s ease-out forwards; }}
-    @keyframes draw {{ to {{ stroke-dashoffset: 0; }} }}
-    .blink {{ animation: blink 1.4s steps(2, start) infinite; }}
-    @keyframes blink {{ to {{ visibility: hidden; }} }}
-    {REDUCED}
-  </style>
-  <g class="reveal">
-    <text x="0" y="36" font-family="{MONO}" font-size="16" fill="{ACCENT}" letter-spacing="2">{index:02d}</text>
-    <text x="38" y="37" font-family="{SANS}" font-size="26" font-weight="700" fill="#8FB4FF">{esc(label)}</text>
-  </g>
-  <rect class="blink" x="{54 + len(label)*15:.0f}" y="18" width="10" height="22" fill="{CYAN}"/>
-  <path class="draw" d="M{84 + len(label)*15:.0f} 29 H{W-4}" stroke="{BORDER}" stroke-width="2" fill="none"/>
-  <circle cx="{W-4}" cy="29" r="3" fill="{ACCENT}"/>
-</svg>"""
-    open(os.path.join(OUT, f"section-{name}.svg"), "w", encoding="utf-8").write(svg)
-
-
-# ---------------------------------------------------------------- capability cards (what I build)
-ICONS = {
-    # simple line icons, 24x24 grid, stroke based (Lucide-like)
-    "mic": '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/>',
-    "globe": '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/>',
-    "cpu": '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
-    "zap": '<path d="M13 2L3 14h9l-1 8l10-12h-9l1-8z"/>',
-    "store": '<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0a3 3 0 0 1-6 0a3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/>',
+FONTS = {
+    "name": _font("C:/Windows/Fonts/bahnschrift.ttf", wght=700, wdth=80),
+    "bold": _font("C:/Windows/Fonts/bahnschrift.ttf", wght=600, wdth=92),
+    "text": _font("C:/Windows/Fonts/bahnschrift.ttf", wght=400, wdth=96),
+    "arabic": _font("C:/Windows/Fonts/segoeuib.ttf"),
 }
 
-def capabilities():
-    W, H = 900, 200
-    items = [
-        ("mic", "AI Voice Agents", ["Phone receptionists that", "answer & book 24/7"], ACCENT),
-        ("globe", "Web & E-commerce", ["Fast bilingual stores", "and business sites"], CYAN),
-        ("cpu", "Embedded & Robotics", ["Mechatronics, IoT and", "real-world hardware"], GREEN),
-    ]
-    cw, gap = 282, 24
-    cards = []
-    for i, (ic, title, lines, col) in enumerate(items):
-        x = i * (cw + gap) + 2
-        d = 0.15 + i * 0.12
-        cards.append(f"""
-  <g class="reveal" style="animation-delay:{d:.2f}s">
-    <rect x="{x}" y="2" width="{cw}" height="{H-4}" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.5"/>
-    <rect class="glowbar" x="{x+20}" y="2" width="{cw-40}" height="2" fill="{col}" style="animation-delay:{i*0.8:.1f}s"/>
-    <rect x="{x+22}" y="26" width="48" height="48" rx="12" fill="{col}" fill-opacity=".12" stroke="{col}" stroke-opacity=".4"/>
-    <g transform="translate({x+34} 38)" fill="none" stroke="{col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONS[ic]}</g>
-    <text x="{x+22}" y="112" font-family="{SANS}" font-size="21" font-weight="700" fill="{FG}">{esc(title)}</text>
-    <text x="{x+22}" y="142" font-family="{SANS}" font-size="15" fill="{MUTED}">{esc(lines[0])}</text>
-    <text x="{x+22}" y="164" font-family="{SANS}" font-size="15" fill="{MUTED}">{esc(lines[1])}</text>
-    <circle class="blink" cx="{x+cw-24}" cy="28" r="3.5" fill="{col}" style="animation-delay:{i*0.4:.1f}s"/>
-  </g>""")
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="What I build: AI voice agents, web and e-commerce, embedded and robotics">
-  <style>
-    .reveal {{ opacity: 0; animation: reveal .6s cubic-bezier(.2,.8,.2,1) forwards; }}
-    @keyframes reveal {{ from {{ opacity: 0; transform: translateY(14px) scale(.98); }} to {{ opacity: 1; transform: none; }} }}
-    .glowbar {{ animation: glowbar 2.4s ease-in-out infinite; }}
-    @keyframes glowbar {{ 0%,100% {{ opacity: .25; }} 50% {{ opacity: 1; }} }}
-    .blink {{ animation: blink 1.6s steps(2, start) infinite; }}
-    @keyframes blink {{ to {{ visibility: hidden; }} }}
-    {REDUCED}
-  </style>
-  {''.join(cards)}
-</svg>"""
-    open(os.path.join(OUT, "capabilities.svg"), "w", encoding="utf-8").write(svg)
+def text(s, x, y, size, font="text", fill=INK, anchor="start"):
+    f = FONTS[font]; k = size / f.face.upem
+    buf = hb.Buffer(); buf.add_str(s); buf.guess_segment_properties()
+    hb.shape(f, buf)
+    width = sum(p.x_advance for p in buf.glyph_positions) * k
+    cx = x - {"start": 0, "middle": width / 2, "end": width}[anchor]
+    d = []
+    for g, p in zip(buf.glyph_infos, buf.glyph_positions):
+        ox, oy = cx + p.x_offset * k, y - p.y_offset * k
+        pt = lambda a, b: f"{ox + a * k:.1f} {oy - b * k:.1f}"
+        fn = hb.DrawFuncs()
+        fn.set_move_to_func(lambda a, b, _: d.append("M" + pt(a, b)))
+        fn.set_line_to_func(lambda a, b, _: d.append("L" + pt(a, b)))
+        fn.set_quadratic_to_func(lambda a, b, c, e, _: d.append("Q" + pt(a, b) + " " + pt(c, e)))
+        fn.set_cubic_to_func(lambda a, b, c, e, g, h, _: d.append("C" + pt(a, b) + " " + pt(c, e) + " " + pt(g, h)))
+        fn.set_close_path_func(lambda _: d.append("Z"))
+        f.draw_glyph(g.codepoint, fn, None)
+        cx += p.x_advance * k
+    return f'<path fill="{fill}" d="{"".join(d)}"/>'
+
+def save(name, w, h, label, css, body):
+    (OUT / name).write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{label}">
+<style>{css}
+@media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important }} }}</style>
+{body}
+</svg>
+''', encoding="utf-8", newline="\n")
 
 
-# ---------------------------------------------------------------- project cards
-def project(name, kicker, title, lines, chips, stats, col, icon, cta="VIEW PROJECT  →"):
-    W, H = 900, 210
-    chip_svg, cx = [], 32
-    for c in chips:
-        w = len(c) * 7.9 + 22
-        chip_svg.append(f'<g transform="translate({cx:.0f} 160)"><rect width="{w:.0f}" height="28" rx="6" fill="{BG}" stroke="{BORDER}"/><text x="11" y="19" font-family="{MONO}" font-size="13" fill="{FG}">{esc(c)}</text></g>')
-        cx += w + 10
-    stat_svg = []
-    for i, (v, l) in enumerate(stats):
-        y = 58 + i * 46
-        stat_svg.append(f'<text x="{W-40}" y="{y}" text-anchor="end" font-family="{SANS}" font-size="26" font-weight="700" fill="{FG}">{esc(v)}</text>'
-                        f'<text x="{W-40}" y="{y+18}" text-anchor="end" font-family="{MONO}" font-size="11" fill="{MUTED}" letter-spacing="1.5">{esc(l)}</text>')
-    text_svg = ''.join(f'<text x="32" y="{106 + i*24}" font-family="{SANS}" font-size="16" fill="{MUTED}">{esc(t)}</text>' for i, t in enumerate(lines))
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(title)}: {esc(' '.join(lines))}">
-  <style>
-    .reveal {{ opacity: 0; animation: reveal .7s cubic-bezier(.2,.8,.2,1) forwards; }}
-    @keyframes reveal {{ from {{ opacity: 0; transform: translateY(12px); }} to {{ opacity: 1; transform: none; }} }}
-    .border {{ stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: draw 2s .2s ease-out forwards; }}
-    @keyframes draw {{ to {{ stroke-dashoffset: 0; }} }}
-    .sweep {{ animation: sweep 5s ease-in-out infinite; }}
-    @keyframes sweep {{ 0% {{ transform: translateX(-300px); }} 60%,100% {{ transform: translateX({W+300}px); }} }}
-    .blink {{ animation: blink 1.4s steps(2, start) infinite; }}
-    @keyframes blink {{ to {{ visibility: hidden; }} }}
-    {REDUCED}
-  </style>
-  <defs>
-    <linearGradient id="sw" x1="0" x2="1"><stop offset="0%" stop-color="{col}" stop-opacity="0"/><stop offset="50%" stop-color="{col}" stop-opacity=".10"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/></linearGradient>
-    <linearGradient id="edge" x1="0" x2="1"><stop offset="0%" stop-color="{col}"/><stop offset="100%" stop-color="{col}" stop-opacity="0"/></linearGradient>
-    <clipPath id="c"><rect x="2" y="2" width="{W-4}" height="{H-4}" rx="16"/></clipPath>
-  </defs>
-  <g clip-path="url(#c)">
-    <rect width="{W}" height="{H}" fill="{CARD}"/>
-    <circle cx="{W-120}" cy="40" r="160" fill="{col}" opacity=".07"/>
-    <rect class="sweep" x="0" y="0" width="260" height="{H}" fill="url(#sw)"/>
-    <rect x="0" y="0" width="{W}" height="3" fill="url(#edge)"/>
-  </g>
-  <rect x="2" y="2" width="{W-4}" height="{H-4}" rx="16" fill="none" stroke="{BORDER}" stroke-width="1.5"/>
-  <rect class="border" x="2" y="2" width="{W-4}" height="{H-4}" rx="16" fill="none" stroke="{col}" stroke-opacity=".55" stroke-width="1.5"/>
-  <g class="reveal" style="animation-delay:.1s">
-    <g transform="translate(32 26)" fill="none" stroke="{col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.75)">{ICONS[icon]}</g></g>
-    <text x="60" y="41" font-family="{MONO}" font-size="12" fill="{col}" letter-spacing="2.5">{esc(kicker)}</text>
-    <text x="32" y="78" font-family="{SANS}" font-size="28" font-weight="700" fill="{FG}">{esc(title)}</text>
-    {text_svg}
-  </g>
-  <g class="reveal" style="animation-delay:.3s">{''.join(chip_svg)}</g>
-  <g class="reveal" style="animation-delay:.45s">{''.join(stat_svg)}</g>
-  <g class="reveal" style="animation-delay:.6s">
-    <text x="{W-40}" y="186" text-anchor="end" font-family="{MONO}" font-size="13" fill="{col}">{cta}</text>
-  </g>
-  <circle class="blink" cx="{W-28}" cy="22" r="3.5" fill="{col}"/>
-</svg>"""
-    open(os.path.join(OUT, f"project-{name}.svg"), "w", encoding="utf-8").write(svg)
+# ---------- robot arm ----------
+SHOULDER, UPPER, FORE, WRIST = (250, -74), 176, 168, 38
+REST, LIFT, AWAY = (0, -113), (0, -188), (95, -222)
+
+def solve(grip):
+    """Joint angles (degrees, 0 = pointing up) that put the gripper at `grip`, elbow up."""
+    dx, dy = grip[0] - SHOULDER[0], grip[1] - WRIST - SHOULDER[1]
+    r = math.hypot(dx, dy)
+    elbow = math.acos((r * r - UPPER**2 - FORE**2) / (2 * UPPER * FORE))
+    a = math.atan2(dx, -dy) + math.atan2(FORE * math.sin(elbow), UPPER + FORE * math.cos(elbow))
+    return math.degrees(a), -math.degrees(elbow)
+
+def ease(t): return t * t * (3 - 2 * t)
+def mix(a, b, t): return tuple(p + (q - p) * ease(max(0, min(1, t))) for p, q in zip(a, b))
+
+CYCLE = 11.0
+def pose(t):
+    """(gripper point, how closed 0..1, is the handset held) at second t."""
+    if t < 1.7: return AWAY, 0, False
+    if t < 2.8: return mix(AWAY, REST, (t - 1.7) / 1.1), 0, False
+    if t < 3.1: return REST, ease((t - 2.8) / .3), False
+    if t < 4.1: return mix(REST, LIFT, (t - 3.1) / 1.0), 1, True
+    if t < 8.4: return LIFT, 1, True
+    if t < 9.3: return mix(LIFT, REST, (t - 8.4) / .9), 1, True
+    if t < 9.6: return REST, 1 - ease((t - 9.3) / .3), False
+    return mix(REST, AWAY, (t - 9.6) / 1.1), 0, False
+
+CORD_FROM = (-72, -12)
+def transforms(t):
+    grip, closed, held = pose(t)
+    a, b = solve(grip)
+    hx, hy = grip if held else REST
+    ex, ey = hx - 62 - CORD_FROM[0], hy + 18 - CORD_FROM[1]
+    return {
+        "upper": f"rotate({a:.2f}deg)", "fore": f"rotate({b:.2f}deg)", "wrist": f"rotate({-a - b:.2f}deg)",
+        "fl": f"translateX({closed * 13:.1f}px)", "fr": f"translateX({-closed * 13:.1f}px)",
+        "hand": f"translate({hx:.1f}px,{hy:.1f}px)",
+        "cord": f"rotate({math.degrees(math.atan2(ex, -ey)):.1f}deg) scaleY({math.hypot(ex, ey) / 100:.3f})",
+    }
+
+def arm_css():
+    times = [0, 1.7]
+    for lo, hi in ((1.7, 2.8), (2.8, 3.1), (3.1, 4.1), (8.4, 9.3), (9.3, 9.6), (9.6, 10.7)):
+        n = max(3, round((hi - lo) * 12)); times += [lo + (hi - lo) * i / n for i in range(n + 1)]
+    times = sorted({round(t, 4) for t in times} | {CYCLE})
+    frames = [(t, transforms(t)) for t in times]
+    hold = transforms(5)
+    run = f"{CYCLE}s linear .4s 2.45 both"   # two full calls, then it stops on the answered pose
+    css = ""
+    for key in hold:
+        ks, last = "", None
+        for i, (t, f) in enumerate(frames):
+            nxt = frames[i + 1][1][key] if i + 1 < len(frames) else None
+            if f[key] != last or f[key] != nxt:
+                ks += f"{t / CYCLE * 100:.2f}%{{transform:{f[key]}}}"
+            last = f[key]
+        css += f".{key}{{transform:{hold[key]};animation:{key} {run}}}@keyframes {key}{{{ks}}}\n"
+    p = lambda s: f"{s / CYCLE * 100:.2f}%"
+    shake = "".join(f"{p(s + i * .06)}{{transform:rotate({(-1)**i * 1.6}deg)}}" for s in (.2, 1.1) for i in range(8))
+    shake = "0%{transform:none}" + shake.replace(p(1.1) + "{transform:rotate(1.6deg)}", p(.68) + "," + p(1.1) + "{transform:none}") + f"{p(1.58)},100%{{transform:none}}"
+    arcs = f"0%,{p(.15)}{{opacity:0}}{p(.2)},{p(.65)}{{opacity:1}}{p(.75)},{p(1.05)}{{opacity:0}}{p(1.1)},{p(1.55)}{{opacity:1}}{p(1.65)},100%{{opacity:0}}"
+    say = f"0%,{p(4.2)}{{opacity:0;transform:scale(.7)}}{p(4.5)},{p(8.0)}{{opacity:1;transform:scale(1)}}{p(8.2)},100%{{opacity:0;transform:scale(.7)}}"
+    return css + (f".ring{{animation:ring {run}}}@keyframes ring{{{shake}}}\n"
+                  f".arcs{{opacity:0;animation:arcs {run}}}@keyframes arcs{{{arcs}}}\n"
+                  f".say{{transform-origin:-30px -236px;animation:say {run}}}@keyframes say{{{say}}}")
+
+def scene():
+    coil = "M0 0" + "".join(f"q{7 if i % 2 else -7} -5 0 -10" for i in range(10))
+    holes = "".join(f'<circle cx="{21 * math.cos(math.radians(a)):.1f}" cy="{-42 + 21 * math.sin(math.radians(a)):.1f}" r="4.4" fill="{RED}"/>' for a in range(-230, 60, 32))
+    sx, sy = SHOULDER
+    joint = lambda r: f'<circle r="{r}" fill="{INK}"/><circle r="{r * .42:.1f}" fill="{YELLOW}"/>'
+    return f'''<g class="arcs" fill="none" stroke="{YELLOW}" stroke-width="6" stroke-linecap="round"><path d="M-98 -118q-14 -22 0 -44M-118 -108q-24 -34 0 -66M98 -118q14 -22 0 -44M118 -108q24 -34 0 -66"/></g>
+<g class="ring">
+<g transform="translate({CORD_FROM[0]} {CORD_FROM[1]})"><path class="cord" d="{coil}" fill="none" stroke="{INK}" stroke-width="4.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g>
+<path d="M-40 -80v-18h12v18zM28 -80v-18h12v18z" fill="{INK}"/>
+<path d="M-82 0L-64 -62Q-58 -86 -34 -86H34Q58 -86 64 -62L82 0Z" fill="{RED}"/><path d="M-82 0L-78.500 -12H78.500L82 0Z" fill="{DEEP}"/>
+<circle cy="-42" r="31" fill="{WHITE}"/>{holes}<circle cy="-42" r="9" fill="{INK}"/>
+<g class="hand"><path d="M-78 22V4Q-78 -11 -62 -11H62Q78 -11 78 4V22Q78 28 72 28H50Q44 28 44 22V17Q44 11 36 11H-36Q-44 11 -44 17V22Q-44 28 -50 28H-72Q-78 28 -78 22Z" fill="{RED}"/><path d="M-78 18H-44V22Q-44 28 -50 28H-72Q-78 28 -78 22ZM44 18H78V22Q78 28 72 28H50Q44 28 44 22Z" fill="{DEEP}"/></g>
+</g>
+<path d="M{sx - 48} 0L{sx - 30} -62H{sx + 30}L{sx + 48} 0Z" fill="{INK}"/><path d="M{sx - 48} 0L{sx - 44.500} -12H{sx + 44.500}L{sx + 48} 0Z" fill="#0A1814"/>
+<g transform="translate({sx} {sy})"><g class="upper"><path d="M-19 0L-14 {-UPPER}H14L19 0Z" fill="{YELLOW}"/><path d="M5 0L4 {-UPPER}H14L19 0Z" fill="{AMBER}"/>
+<g transform="translate(0 {-UPPER})"><g class="fore"><path d="M-15 0L-10 {-FORE}H10L15 0Z" fill="{YELLOW}"/><path d="M-15 0L-10 {-FORE}H-3L-4 0Z" fill="{AMBER}"/>
+<g transform="translate(0 {-FORE})"><g class="wrist"><path d="M-30 8H30V20H-30Z" fill="{INK}"/><path class="fl" d="M-30 18H-20V44L-25 52H-30Z" fill="{INK}"/><path class="fr" d="M30 18H20V44L25 52H30Z" fill="{INK}"/>{joint(13)}</g></g></g>{joint(19)}</g></g>{joint(25)}</g>
+<g class="say"><path d="M-138 -338H56Q72 -338 72 -322V-272Q72 -256 56 -256H-16L-34 -234L-42 -256H-138Q-154 -256 -154 -272V-322Q-154 -338 -138 -338Z" fill="{WHITE}"/>
+{text("أهلاً بحضرتك", -41, -300, 31, "arabic", anchor="middle")}{text("Hello, how can I help?", -41, -270, 18, "text", anchor="middle")}</g>'''
+
+def hero():
+    label = "Ahmed Walaa, mechatronics engineering student in Cairo. A robot arm picks up a ringing red telephone and says hello in Egyptian Arabic."
+    css, art = arm_css(), scene()
+    lines = ["Mechatronics engineering student", "in Cairo. I build phone agents,", "online stores and automations."]
+    save("hero.svg", 880, 430, label, css, f'''<clipPath id="r"><rect width="880" height="430" rx="18"/></clipPath><g clip-path="url(#r)"><rect width="880" height="430" fill="{GREEN}"/><rect y="372" width="880" height="58" fill="{FLOOR}"/>
+{text("Ahmed", 40, 132, 112, "name", WHITE)}{text("Walaa", 40, 230, 112, "name", WHITE)}
+{"".join(text(l, 43, 278 + i * 28, 21, "text", PALE) for i, l in enumerate(lines))}
+<g transform="translate(554 388)">{art}</g></g>''')
+    save("hero-mobile.svg", 440, 590, label, css, f'''<clipPath id="r"><rect width="440" height="590" rx="18"/></clipPath><g clip-path="url(#r)"><rect width="440" height="590" fill="{GREEN}"/><rect y="536" width="440" height="54" fill="{FLOOR}"/>
+{text("Ahmed Walaa", 26, 84, 72, "name", WHITE)}
+{"".join(text(l, 28, 126 + i * 30, 23, "text", PALE) for i, l in enumerate(lines))}
+<g transform="translate(158 552) scale(.88)">{art}</g></g>''')
 
 
-# ---------------------------------------------------------------- footer
-def footer():
-    W, H = 900, 150
-    import math
-    pts = " ".join(f"{x},{75 + 22*math.sin(x/38)*math.sin(x/170):.1f}" for x in range(0, W+1, 6))
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Open to freelance projects and internships in Egypt and the UAE">
-  <style>
-    .wave {{ stroke-dasharray: 14 10; animation: flow 3s linear infinite; }}
-    @keyframes flow {{ to {{ stroke-dashoffset: -96; }} }}
-    .wave2 {{ animation: flow 5s linear infinite reverse; stroke-dasharray: 4 14; }}
-    .reveal {{ opacity: 0; animation: reveal .7s .2s ease-out forwards; }}
-    @keyframes reveal {{ from {{ opacity: 0; transform: translateY(10px); }} to {{ opacity: 1; transform: none; }} }}
-    .pulse {{ animation: pulse 2.4s ease-in-out infinite; transform-origin: 300px 114px; }}
-    @keyframes pulse {{ 0% {{ transform: scale(1); opacity: .8; }} 100% {{ transform: scale(3); opacity: 0; }} }}
-    {REDUCED}
-  </style>
-  <polyline class="wave" points="{pts}" fill="none" stroke="{ACCENT}" stroke-width="2" opacity=".55"/>
-  <polyline class="wave2" points="{pts}" fill="none" stroke="{CYAN}" stroke-width="2" opacity=".5" transform="translate(0 6)"/>
-  <rect x="270" y="24" width="360" height="104" rx="14" fill="{BG}" stroke="{BORDER}" stroke-width="1.5"/>
-  {corners(270, 24, 360, 104, l=12)}
-  <g class="reveal" text-anchor="middle">
-    <text x="450" y="64" font-family="{SANS}" font-size="22" font-weight="700" fill="{FG}">Let's build something real.</text>
-    <text x="450" y="96" font-family="{MONO}" font-size="12" fill="{MUTED}" letter-spacing="1.5">OPEN TO FREELANCE &amp; INTERNSHIPS</text>
-    <text x="450" y="114" font-family="{MONO}" font-size="12" fill="{MUTED}" letter-spacing="1.5">EGYPT · UAE · REMOTE</text>
-  </g>
-  <circle class="pulse" cx="300" cy="114" r="4" fill="{GREEN}"/>
-  <circle cx="300" cy="114" r="4" fill="{GREEN}"/>
-</svg>"""
-    open(os.path.join(OUT, "footer.svg"), "w", encoding="utf-8").write(svg)
+# ---------- projects ----------
+def steps(names, cycle, reps=5):
+    """Each name appears at its second, holds, and the loop ends with everything visible."""
+    css = ""
+    for n, at in names.items():
+        a, b = at / cycle * 100, (at + .35) / cycle * 100
+        css += f".{n}{{animation:{n} {cycle}s ease-out {reps - .1} both}}@keyframes {n}{{0%,{a:.1f}%{{opacity:0}}{b:.1f}%,96%{{opacity:1}}100%{{opacity:0}}}}\n"
+    return css
 
+def bubble(x, y, w, h, fill, side):
+    t = f"M{x + 26} {y + h - 2}L{x + 14} {y + h + 18}L{x + 52} {y + h - 2}Z" if side == "left" else f"M{x + w - 26} {y + h - 2}L{x + w - 14} {y + h + 18}L{x + w - 52} {y + h - 2}Z"
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{fill}"/><path d="{t}" fill="{fill}"/>'
 
-header()
-section("build", "What I build", 1)
-section("work", "Featured work", 2)
-section("stack", "Tech I use", 3)
-section("contact", "Work with me", 4)
-capabilities()
-project("receptionist", "VOICE AI · HEALTHCARE", "AI Clinic Receptionist",
-        ["Answers a clinic's phone 24/7, books real appointments,", "speaks Egyptian Arabic and prepares a pre-visit PDF for the doctor."],
-        ["Twilio", "Deepgram", "Groq LLM", "Render"], [("38", "FEATURES"), ("34", "TESTS PASSING")], ACCENT, "mic", cta="PRIVATE PROJECT")
-project("igbot", "AUTOMATION · INSTAGRAM", "Instagram Comment-to-DM Bot",
-        ["Comment a keyword, get a DM instantly, replies answered", "automatically. Run from a Google Sheet, free on Vercel."],
-        ["Node.js", "Graph API", "Vercel", "CI"], [("$0", "TO RUN"), ("9", "UNIT TESTS")], CYAN, "zap")
-project("shwy", "E-COMMERCE · DEMO PROJECT", "shwy Streetwear Store",
-        ["A full streetwear store built from scratch: collections,", "product drops, wishlist, cart and dark mode."],
-        ["Next.js", "React", "Vercel"], [("DEMO", "FICTIONAL BRAND"), ("LIVE", "ON VERCEL")], "#F59E0B", "store")
-footer()
-print("ok", sorted(os.listdir(OUT)))
+def receptionist():
+    slots = ""
+    for i, (t, who) in enumerate([("4:30", "Booked"), ("5:00", "Booked"), ("5:30", "Booked"), ("6:00", ""), ("6:30", "Booked")]):
+        y = 82 + i * 48
+        slots += text(t, 574, y + 29, 24, "bold")
+        slots += f'<rect x="640" y="{y}" width="190" height="40" rx="5" fill="{"#E3E8E5" if who else "none"}" {"" if who else f"""stroke="{INK}" stroke-width="2" stroke-dasharray="6 5" """}/>'
+        if who: slots += text(who, 654, y + 28, 22, "text", "#4C5F58")
+        else: slots += f'<g class="d"><rect x="639" y="{y - 1}" width="192" height="42" rx="5" fill="{RED}"/>{text("Sam, check-up", 654, y + 28, 22, "bold", WHITE)}</g>'
+    save("receptionist.svg", 880, 350, "Example call: a caller asks for a dentist on Saturday, the receptionist offers six o'clock, the caller accepts, and the booking appears in the calendar.",
+         steps({"a": .4, "b": 1.8, "c": 3.4, "d": 4.4}, 11), f'''<rect width="880" height="350" rx="18" fill="{YELLOW}"/>
+<g class="a">{bubble(40, 34, 300, 58, WHITE, "left")}{text("A dentist on Saturday?", 60, 72, 27)}</g>
+<g class="b">{bubble(118, 130, 382, 58, INK, "right")}{text("Dr Sara is free at six. Book it?", 138, 168, 27, "text", WHITE)}</g>
+<g class="c">{bubble(40, 226, 174, 58, WHITE, "left")}{text("Yes, please.", 60, 264, 27)}</g>
+<rect x="548" y="28" width="300" height="300" rx="8" fill="{WHITE}"/>{text("Saturday", 574, 64, 27, "bold")}{slots}''')
+
+def igbot():
+    rows = ""
+    for i, (k, v) in enumerate([("Keyword", "Message"), ("price", "Price list"), ("size", "Size guide"), ("where", "Store map")]):
+        y = 66 + i * 54; f = "bold" if i == 0 else "text"
+        if i == 1: rows += f'<rect class="b" x="302" y="{y}" width="296" height="54" fill="{YELLOW}"/>'
+        rows += text(k, 318, y + 36, 25, f) + text(v, 450, y + 36, 25, f)
+    grid = "".join(f"M302 {66 + i * 54}H598" for i in range(1, 4))
+    save("instagram-bot.svg", 880, 350, "Someone comments the word price, the bot finds that keyword in a Google Sheet, and sends the matching message as a DM.",
+         steps({"a": .4, "b": 1.5, "c": 2.6}, 9), f'''<rect width="880" height="350" rx="18" fill="{RED}"/>
+<g class="a"><circle cx="66" cy="236" r="26" fill="{YELLOW}"/><circle cx="66" cy="229" r="9" fill="{INK}"/><path d="M49 251a17 14 0 0 1 34 0Z" fill="{INK}"/>{bubble(40, 124, 206, 66, WHITE, "left")}{text("price?", 64, 168, 34, "bold")}</g>
+<rect x="302" y="66" width="296" height="216" rx="6" fill="{WHITE}"/>{rows}<path d="{grid}M434 66V282" stroke="#B9C6C0" stroke-width="2"/>
+<g class="c">{bubble(646, 96, 198, 112, INK, "right")}{text("Here's our", 668, 144, 29, "text", WHITE)}{text("price list", 668, 180, 29, "bold", WHITE)}{text("Sent as a DM", 845, 262, 22, "text", WHITE, "end")}</g>
+<path d="M256 157H290M610 157H636" stroke="{WHITE}" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/>''')
+
+if __name__ == "__main__":
+    hero(); receptionist(); igbot()
