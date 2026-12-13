@@ -27,9 +27,9 @@ Someone comments a keyword on a post and gets the matching message in their inbo
 
 <a href="https://shwy-store.vercel.app/"><img src="assets/shwy-store.png" width="100%" alt="Homepage of the shwy demo store: a black hooded jacket in front of a red panel, under a large SHWY wordmark."></a>
 
-A demo store for a made-up clothing brand, with collections, product drops, a wishlist, a cart and a dark mode. Built from scratch in Next.js and React.
+A demo store for a made-up clothing brand, with collections, product drops, a wishlist, a cart and a dark mode. The jackets are drawn in code, and you can spin them in 3D. Built from scratch in Next.js, React and three.js.
 
-**[Open the live store](https://shwy-store.vercel.app/)** or [see how it's made](https://github.com/ahmedwalaaa/shwy-store-showcase)
+**[Open the live store](https://shwy-store.vercel.app/)** or [read the code](https://github.com/ahmedwalaaa/shwy-store-showcase)
 
 ## What I work with
 
