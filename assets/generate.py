@@ -233,7 +233,7 @@ def capabilities():
 
 
 # ---------------------------------------------------------------- project cards
-def project(name, kicker, title, lines, chips, stats, col, icon):
+def project(name, kicker, title, lines, chips, stats, col, icon, cta="VIEW PROJECT  →"):
     W, H = 900, 210
     chip_svg, cx = [], 32
     for c in chips:
@@ -280,7 +280,7 @@ def project(name, kicker, title, lines, chips, stats, col, icon):
   <g class="reveal" style="animation-delay:.3s">{''.join(chip_svg)}</g>
   <g class="reveal" style="animation-delay:.45s">{''.join(stat_svg)}</g>
   <g class="reveal" style="animation-delay:.6s">
-    <text x="{W-40}" y="186" text-anchor="end" font-family="{MONO}" font-size="13" fill="{col}">VIEW PROJECT  →</text>
+    <text x="{W-40}" y="186" text-anchor="end" font-family="{MONO}" font-size="13" fill="{col}">{cta}</text>
   </g>
   <circle class="blink" cx="{W-28}" cy="22" r="3.5" fill="{col}"/>
 </svg>"""
@@ -326,7 +326,7 @@ section("contact", "Work with me", 4)
 capabilities()
 project("receptionist", "VOICE AI · HEALTHCARE", "AI Clinic Receptionist",
         ["Answers a clinic's phone 24/7, books real appointments,", "speaks Egyptian Arabic and prepares a pre-visit PDF for the doctor."],
-        ["Twilio", "Deepgram", "Groq LLM", "Render"], [("38", "FEATURES"), ("34", "TESTS PASSING")], ACCENT, "mic")
+        ["Twilio", "Deepgram", "Groq LLM", "Render"], [("38", "FEATURES"), ("34", "TESTS PASSING")], ACCENT, "mic", cta="PRIVATE PROJECT")
 project("igbot", "AUTOMATION · INSTAGRAM", "Instagram Comment-to-DM Bot",
         ["Comment a keyword, get a DM instantly, replies answered", "automatically. Run from a Google Sheet, free on Vercel."],
         ["Node.js", "Graph API", "Vercel", "CI"], [("$0", "TO RUN"), ("9", "UNIT TESTS")], CYAN, "zap")
